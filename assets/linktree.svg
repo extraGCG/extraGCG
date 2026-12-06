@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="473" height="410" viewBox="0 0 473 410">
+<!-- Built by assets/build.py from assets/src/linktree.html. Edit that file, not this one. -->
+<style><![CDATA[
+/*
+  Shared look for every window. build.py copies this file into each SVG.
+  GNOME (libadwaita 47+) window, header bar and cards, with the colored app bar,
+  status strip and FAB from Material Design's 2014 debut — same blend as header.svg.
+  Dark mode follows the visitor's system setting.
+*/
+
+.window {
+  --accent: #681dc8;              /* app bar */
+  --accent-dark: #4c1192;         /* status bar strip above the app bar */
+  --accent-bright: #af07f2;       /* avatar */
+  --window-bg: #fafafb;
+  --window-fg: rgba(0, 0, 6, 0.8);
+  --card-bg: #ffffff;
+  --card-shade: rgba(0, 0, 6, 0.07);
+  --card-shadow: 0 0 0 1px rgba(0, 0, 6, 0.03), 0 1px 3px 1px rgba(0, 0, 6, 0.07), 0 2px 6px 2px rgba(0, 0, 6, 0.03);
+  --pill-bg: rgba(0, 0, 6, 0.07);
+  --edge: rgba(0, 0, 6, 0.1);     /* hairline around the window */
+}
+@media (prefers-color-scheme: dark) {
+  .window {
+    --window-bg: rgba(127, 127, 127, 0.04);
+    --window-fg: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-shade: rgba(0, 0, 6, 0.36);
+    --card-shadow: 0 0 0 1px rgba(0, 0, 6, 0.09), 0 1px 3px 1px rgba(0, 0, 6, 0.25), 0 2px 6px 2px rgba(0, 0, 6, 0.1);
+    --pill-bg: rgba(255, 255, 255, 0.1);
+    --edge: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* The window. The margin leaves room for the drop shadow inside the image. */
+.window {
+  box-sizing: border-box;
+  width: calc(100% - 60px);
+  height: calc(100% - 60px);
+  margin: 26px 30px 34px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--window-bg);
+  color: var(--window-fg);
+  font: 15px/1.4 Inter, Roboto, Cantarell, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  /* libadwaita's window shadow */
+  box-shadow: 0 0 0 1px var(--edge), 0 2px 8px 2px rgba(0, 0, 6, 0.13), 0 3px 20px 10px rgba(0, 0, 6, 0.09);
+}
+
+/* Header bar: colored app bar (2014 Material) with a status strip on top.
+   Centered title, buttons on the sides, close button last. */
+header {
+  flex: none;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 6px;
+  background: var(--accent);
+  border-top: 6px solid var(--accent-dark);   /* status bar */
+  box-shadow: 0 2px 4px rgba(0, 0, 6, 0.2);    /* app bar elevation */
+  color: #ffffff;
+}
+header .title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  line-height: 1.25;
+}
+header .title small { font-size: 12px; font-weight: 400; color: rgba(255, 255, 255, 0.75); }
+
+.button {               /* round accent FAB in the header bar */
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #FF4081;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 2px 5px rgba(0, 0, 6, 0.3);
+}
+.button.more {          /* view-more-horizontal icon: three dots, no background */
+  width: 30px;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(255, 255, 255, 0.85);
+}
+.more::before {         /* view-more-horizontal icon (three dots) */
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: -6px 0 currentColor, 6px 0 currentColor;
+}
+.close {                /* window close button, white on the app bar */
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin: 0 5px 0 auto;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.close::before, .close::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 7px;
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.close::after { transform: rotate(-45deg); }
+.more { margin-left: auto; }
+.more + .close { margin-left: 0; }
+
+/* Content area */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+main.center {           /* status page / about dialog layout */
+  align-items: center;
+  text-align: center;
+}
+main.middle { justify-content: center; }   /* also center vertically */
+h1 { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.2; }
+h2 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
+p { margin: 0; }
+
+/* Boxed list with rows (title + subtitle) */
+.list {
+  border-radius: 12px;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+.row + .row { border-top: 1px solid var(--card-shade); }
+.row > div { flex: 1; min-width: 0; }
+.row b { display: block; font-weight: 400; }
+.row small { display: block; font-size: 13px; opacity: 0.7; }
+.row .pills { margin-top: 6px; }
+
+/* Pills (tags) */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.center .pills { justify-content: center; }
+.pills span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Flat colored icons (2014 Material is flat, no gradients).
+   Set the color per element with style="--c: #3584e4" */
+.avatar, .icon, .tile {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: var(--c, var(--accent));
+}
+.avatar { width: 96px; height: 96px; border-radius: 50%; font-size: 40px; font-weight: 600; background: var(--accent-bright); }
+.icon {                 /* app icon */
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  font-size: 26px;
+  font-weight: 800;
+  box-shadow: 0 1px 3px rgba(0, 0, 6, 0.2);
+}
+.tile { width: 32px; height: 32px; border-radius: 8px; }
+]]></style>
+<foreignObject width="100%" height="100%">
+<div xmlns="http://www.w3.org/1999/xhtml" class="window">
+
+<header>
+  <span class="close"></span>
+</header>
+<main class="center middle">
+  <div class="icon" style="--c: #e01b24">L</div>
+  <h2>LinkTree</h2>
+  <p>A database-driven project connecting freelancers and employers directly, letting freelancers showcase their work without a middleman platform.</p>
+  <div class="pills"><span>MySQL</span><span>JavaScript</span></div>
+</main>
+</div>
+</foreignObject>
+</svg>
