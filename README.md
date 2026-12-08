@@ -13,5 +13,5 @@
 </p>
 
 <p align="center">
-  <a [!(https://github-stats-extended.vercel.app/api/top-langs/?username=extraGCG)](https://github.com/stats-organization/github-stats-extended)></a>
+  <a href="https://github-stats-extended.vercel.app"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=extraGCG&&layout=compact&langs_count=10&hide_values=true&theme=midnight-purple" alt="extraGCG's GitHub stats"></a>
 </p>
